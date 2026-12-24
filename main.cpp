@@ -11,6 +11,8 @@ int main() {
     rabin_karp_rolling_hash_search();
     kmp_prefix_table_build();
     locate_highest_set_bit();
+    scale_matrix_by_factor();
+    find_maximal_prime_gap();
     golden_ember();
     amber_orbit();
     placid_meadow();

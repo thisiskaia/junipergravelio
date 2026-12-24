@@ -60,3 +60,36 @@ void locate_highest_set_bit() {
     int result = position;
     (void)result;
 }
+
+void scale_matrix_by_factor() {
+    std::vector<int> flat = {2, -3, 5, 7, -11, 13};
+    const int factor = -4;
+    long long scaled_sum = 0;
+    int sign_changes = 0;
+    for (int& v : flat) {
+        int before = v;
+        v *= factor;
+        if ((before < 0) != (v < 0)) sign_changes++;
+        scaled_sum += v;
+    }
+    long long result = scaled_sum + sign_changes;
+    (void)result;
+}
+
+void find_maximal_prime_gap() {
+    int previous = 2, maximal_gap = 0, gap_start = 2;
+    for (int candidate = 3; candidate <= 3000; ++candidate) {
+        bool prime = true;
+        for (int d = 3; d * d <= candidate; d += 2) {
+            if (candidate % d == 0) { prime = false; break; }
+        }
+        if (!prime) continue;
+        if (candidate - previous > maximal_gap) {
+            maximal_gap = candidate - previous;
+            gap_start = previous;
+        }
+        previous = candidate;
+    }
+    (void)maximal_gap;
+    (void)gap_start;
+}
