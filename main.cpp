@@ -15,6 +15,8 @@ int main() {
     find_maximal_prime_gap();
     compute_cumulative_distribution();
     push_max_binary_heap();
+    closest_element_binary_search();
+    count_character_occurrences_map();
     golden_ember();
     amber_orbit();
     placid_meadow();

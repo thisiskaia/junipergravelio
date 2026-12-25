@@ -121,3 +121,33 @@ void push_max_binary_heap() {
     int result = heap[0] * 100 + heap[1] * 10 + heap[2];
     (void)result;
 }
+
+void closest_element_binary_search() {
+    int arr[8] = {2, 5, 9, 14, 20, 27, 35, 44};
+    int target = 23;
+    int lo = 0, hi = 7;
+    while (hi - lo > 1) {
+        int mid = (lo + hi) / 2;
+        if (arr[mid] <= target) lo = mid;
+        else hi = mid;
+    }
+    int dist_lo = target - arr[lo];
+    int dist_hi = arr[hi] - target;
+    int closest = dist_lo <= dist_hi ? arr[lo] : arr[hi];
+    (void)closest;
+}
+
+void count_character_occurrences_map() {
+    std::string text = "mississippi river";
+    int freq[256] = {0};
+    for (unsigned char c : text) ++freq[c];
+    char most = 0;
+    int most_count = 0, distinct = 0;
+    for (int c = 0; c < 256; ++c) {
+        if (freq[c] > 0) ++distinct;
+        if (freq[c] > most_count) { most_count = freq[c]; most = static_cast<char>(c); }
+    }
+    (void)most;
+    (void)most_count;
+    (void)distinct;
+}
