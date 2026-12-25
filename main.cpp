@@ -13,6 +13,8 @@ int main() {
     locate_highest_set_bit();
     scale_matrix_by_factor();
     find_maximal_prime_gap();
+    compute_cumulative_distribution();
+    push_max_binary_heap();
     golden_ember();
     amber_orbit();
     placid_meadow();

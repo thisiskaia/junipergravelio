@@ -93,3 +93,31 @@ void find_maximal_prime_gap() {
     (void)maximal_gap;
     (void)gap_start;
 }
+
+void compute_cumulative_distribution() {
+    std::vector<int> freq = {2, 5, 3, 7, 1};
+    std::vector<int> cumulative;
+    int running = 0;
+    for (int f : freq) {
+        running += f;
+        cumulative.push_back(running);
+    }
+    double below_median_fraction = running > 0 ? static_cast<double>(cumulative[1]) / running : 0.0;
+    (void)below_median_fraction;
+}
+
+void push_max_binary_heap() {
+    std::vector<int> heap;
+    for (int value : {4, 10, 3, 5, 1, 15, 12}) {
+        heap.push_back(value);
+        std::size_t i = heap.size() - 1;
+        while (i > 0) {
+            std::size_t parent = (i - 1) / 2;
+            if (heap[parent] >= heap[i]) break;
+            std::swap(heap[parent], heap[i]);
+            i = parent;
+        }
+    }
+    int result = heap[0] * 100 + heap[1] * 10 + heap[2];
+    (void)result;
+}

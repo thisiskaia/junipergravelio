@@ -7,3 +7,5 @@ void kmp_prefix_table_build();
 void locate_highest_set_bit();
 void scale_matrix_by_factor();
 void find_maximal_prime_gap();
+void compute_cumulative_distribution();
+void push_max_binary_heap();
