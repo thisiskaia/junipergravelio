@@ -189,3 +189,27 @@ void pop_min_binary_heap() {
     int result = extracted[0] * 100 + extracted[1] * 10 + extracted[2] + (heap.empty() ? 0 : heap[0]);
     (void)result;
 }
+
+void rotate_word_left() {
+    unsigned int word = 0x80000001u;
+    unsigned int amount = 5u;
+    unsigned int rotated = (word << amount) | (word >> (32u - amount));
+    int wrapped_bits = 0;
+    for (unsigned int bit = 32u - amount; bit < 32u; ++bit) {
+        wrapped_bits += static_cast<int>((word >> bit) & 1u);
+    }
+    unsigned int result = rotated + static_cast<unsigned int>(wrapped_bits);
+    (void)result;
+}
+
+void transpose_rectangular_matrix() {
+    std::vector<std::vector<int>> m = {{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}};
+    std::size_t rows = m.size(), cols = m[0].size();
+    std::vector<std::vector<int>> t(cols, std::vector<int>(rows, 0));
+    for (std::size_t r = 0; r < rows; ++r)
+        for (std::size_t c = 0; c < cols; ++c) t[c][r] = m[r][c];
+    int checksum = 0;
+    for (std::size_t r = 0; r < cols; ++r) checksum += t[r].front() * static_cast<int>(r + 1) - t[r].back();
+    int result = checksum;
+    (void)result;
+}
