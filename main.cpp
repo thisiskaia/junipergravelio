@@ -17,6 +17,8 @@ int main() {
     push_max_binary_heap();
     closest_element_binary_search();
     count_character_occurrences_map();
+    multiply_four_by_four_matrices();
+    pop_min_binary_heap();
     golden_ember();
     amber_orbit();
     placid_meadow();

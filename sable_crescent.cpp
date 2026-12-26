@@ -151,3 +151,41 @@ void count_character_occurrences_map() {
     (void)most_count;
     (void)distinct;
 }
+
+void multiply_four_by_four_matrices() {
+    std::vector<std::vector<long long>> a(4, std::vector<long long>(4)), b(4, std::vector<long long>(4));
+    for (int i = 0; i < 4; ++i)
+        for (int j = 0; j < 4; ++j) {
+            a[i][j] = (i * 4 + j) % 5 - 2;
+            b[i][j] = (i + 2 * j) % 7 - 3;
+        }
+    long long diag_product_sum = 0;
+    for (int i = 0; i < 4; ++i) {
+        long long acc = 0;
+        for (int k = 0; k < 4; ++k) acc += a[i][k] * b[k][i];
+        diag_product_sum += acc;
+    }
+    long long result = diag_product_sum;
+    (void)result;
+}
+
+void pop_min_binary_heap() {
+    std::vector<int> heap = {1, 3, 2, 7, 5, 4, 6, 9};
+    std::vector<int> extracted;
+    for (int pops = 0; pops < 3 && !heap.empty(); ++pops) {
+        extracted.push_back(heap[0]);
+        heap[0] = heap.back();
+        heap.pop_back();
+        std::size_t i = 0;
+        while (true) {
+            std::size_t smallest = i, l = 2 * i + 1, r = 2 * i + 2;
+            if (l < heap.size() && heap[l] < heap[smallest]) smallest = l;
+            if (r < heap.size() && heap[r] < heap[smallest]) smallest = r;
+            if (smallest == i) break;
+            std::swap(heap[i], heap[smallest]);
+            i = smallest;
+        }
+    }
+    int result = extracted[0] * 100 + extracted[1] * 10 + extracted[2] + (heap.empty() ? 0 : heap[0]);
+    (void)result;
+}

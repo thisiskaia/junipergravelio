@@ -11,3 +11,5 @@ void compute_cumulative_distribution();
 void push_max_binary_heap();
 void closest_element_binary_search();
 void count_character_occurrences_map();
+void multiply_four_by_four_matrices();
+void pop_min_binary_heap();
